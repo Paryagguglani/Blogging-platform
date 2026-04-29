@@ -1,7 +1,7 @@
 -- Drop existing tables
-DROP TABLE IF EXISTS public.comments;
-DROP TABLE IF EXISTS public.posts;
-DROP TABLE IF EXISTS public.users;
+DROP TABLE IF EXISTS public.comments CASCADE;
+DROP TABLE IF EXISTS public.posts CASCADE;
+DROP TABLE IF EXISTS public.users CASCADE;
 
 -- Create Users Table (extends Supabase auth.users)
 CREATE TABLE public.users (

@@ -113,6 +113,9 @@ CREATE OR REPLACE TRIGGER update_posts_updated_at
 INSERT INTO storage.buckets (id, name, public) VALUES ('blog-images', 'blog-images', true) ON CONFLICT DO NOTHING;
 
 -- Storage policies
+DROP POLICY IF EXISTS "Blog images are publicly accessible" ON storage.objects;
+DROP POLICY IF EXISTS "Authors and Admins can upload images" ON storage.objects;
+
 CREATE POLICY "Blog images are publicly accessible" ON storage.objects FOR SELECT USING (bucket_id = 'blog-images');
 CREATE POLICY "Authors and Admins can upload images" ON storage.objects FOR INSERT WITH CHECK (
   bucket_id = 'blog-images' AND 

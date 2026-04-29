@@ -1,11 +1,11 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
-// Initialize the Google Generative AI with the API key
-// Make sure to add GOOGLE_AI_API_KEY to your .env.local
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY || '')
+// Initialize the Google Generative AI with the API key from environment
+const GOOGLE_AI_API_KEY = process.env.GOOGLE_AI_API_KEY || ''
+const genAI = new GoogleGenerativeAI(GOOGLE_AI_API_KEY)
 
 export async function generateSummary(title: string, body: string): Promise<string> {
-  if (!process.env.GOOGLE_AI_API_KEY) {
+  if (!GOOGLE_AI_API_KEY || GOOGLE_AI_API_KEY === 'PASTE_YOUR_GOOGLE_AI_KEY_HERE') {
     console.warn('Google AI API Key is missing. Returning fallback summary.')
     return 'Summary generation skipped due to missing API key.'
   }
